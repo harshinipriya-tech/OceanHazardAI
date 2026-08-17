@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Ocean Hazard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            🌊 OceanHazardAI
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/report">Report Hazard</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/profile">Profile</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="page-header">
+            <h1>Report an Ocean Hazard</h1>
+            <p>
+                Help protect our oceans by reporting pollution, marine debris,
+                oil spills, wildlife hazards and other dangerous events.
+            </p>
+        </section>
+
+        <section class="report-card">
+
+            <form id="hazardForm" action="/report" method="POST" enctype="multipart/form-data">
+                <label for="description">
+                    Hazard Description
+                </label>
+
+                <textarea id="description" name="description" rows="6" placeholder="Describe the ocean hazard..."
+                    required></textarea>
+                </div>
+
+
+                <!-- Image Upload -->
+                <div class="form-group">
+
+                    <label for="image">
+                        Upload Image
+                    </label>
+
+                    <input type="file" id="image" name="image" accept="image/*">
+                    <img id="imagePreview" src="" alt="Selected hazard image"
+                        style="display: none; max-width: 100%; margin-top: 15px; border-radius: 10px;">
+                    <small>
+                        Supported formats: JPG, JPEG, PNG
+                    </small>
+
+                </div>
+
+
+                <!-- Location -->
+                <div class="location-section">
+
+                    <h2>Location</h2>
+
+                    <div class="location-buttons">
+
+                        <button type="button" id="currentLocationBtn">
+                            📍 Use Current Location
+                        </button>
+
+                        <button type="button" id="mapLocationBtn">
+                            🗺️ Choose on Map
+                        </button>
+
+                    </div>
+                    <div id="map"></div>
+
+                    <div class="coordinates">
+
+                        <div class="form-group">
+
+                            <label for="latitude">
+                                Latitude
+                            </label>
+
+                            <input type="text" id="latitude" name="latitude" placeholder="Latitude" readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="longitude">
+                                Longitude
+                            </label>
+
+                            <input type="text" id="longitude" name="longitude" placeholder="Longitude" readonly>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Submit -->
+                <button type="submit" class="submit-btn">
+
+                    🚨 Submit Hazard Report
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- AI Result -->
+        <section id="aiResult" class="ai-result" style="display: none;">
+
+            <h2>🤖 AI Analysis</h2>
+
+            <div class="analysis-grid">
+
+                <div class="analysis-item">
+                    <span>Severity</span>
+                    <strong id="severity">-</strong>
+                </div>
+
+                <div class="analysis-item">
+                    <span>Confidence</span>
+                    <strong id="confidence">-</strong>
+                </div>
+
+                <div class="analysis-item">
+                    <span>Detected Keywords</span>
+                    <strong id="keywords">-</strong>
+                </div>
+
+            </div>
+
+            <div class="explanation">
+
+                <h3>AI Explanation</h3>
+
+                <p id="explanation">
+                    -
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+    <script src="{{ url_for('static', filename='js/report.js') }}"></script>
+
+</body>

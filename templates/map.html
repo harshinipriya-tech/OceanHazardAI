@@ -1,0 +1,99 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ocean Hazard Map</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+        }
+
+        h1 {
+            text-align: center;
+            color: #174f7a;
+            margin: 25px 0;
+        }
+
+        .map-container {
+            width: 90%;
+            height: 600px;
+            margin: 0 auto 40px auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Ocean Hazard Map</h1>
+
+    <div class="map-container">
+        <div id="map"></div>
+    </div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <script>
+        // Create the map
+        const map = L.map("map").setView([20, 78], 4);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                attribution: "&copy; OpenStreetMap contributors"
+            }
+        ).addTo(map);
+
+        // Get reports from Flask
+        const reports = {{ reports | tojson }};
+
+        // Add each hazard report to the map
+        reports.forEach(function (report) {
+
+            const latitude = parseFloat(report.latitude);
+            const longitude = parseFloat(report.longitude);
+
+            // Ignore reports with invalid coordinates
+            if (isNaN(latitude) || isNaN(longitude)) {
+                return;
+            }
+
+            const marker = L.marker([
+                latitude,
+                longitude
+            ]).addTo(map);
+
+            marker.bindPopup(
+                "<b>Severity:</b> " +
+                (report.severity || "Unknown") +
+                "<br><b>Description:</b> " +
+                (report.description || "No description")
+            );
+        });
+    </script>
+
+</body>
+
+</html>
+```
